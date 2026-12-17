@@ -8,18 +8,18 @@ model = tf.keras.models.load_model("model.keras")
 #Create window and canvas
 WIDTH, HEIGHT = 280, 280
 window = tk.Tk()
-window.title("Lector de Números")
+window.title("Numbers Reader")
 
 canvas = tk.Canvas(window, width=WIDTH, height=HEIGHT, bg="white")
 canvas.pack()
 
 #Create the invisible image on memory
-#  
+  
 image = Image.new("L", (WIDTH, HEIGHT), 255)
 drawing = ImageDraw.Draw(image)
 
-def draw(evento):
-    x, y = evento.x, evento.y
+def draw(event):
+    x, y = event.x, event.y
     radio = 10  
     canvas.create_oval(x - radio, y - radio, x + radio, y + radio, fill="black", outline="black")
     drawing.ellipse([x - radio, y - radio, x + radio, y + radio], fill=0, outline=0)
